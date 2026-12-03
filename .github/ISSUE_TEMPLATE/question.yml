@@ -1,0 +1,62 @@
+name: ❓ Вопрос / застрял
+description: Не получается разобраться больше 40 минут — спроси здесь.
+title: "[Вопрос] "
+labels: ["вопрос"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Застревать — нормально. Чем подробнее заполнишь поля, тем быстрее придёт помощь.
+        Часто ответ находится, пока формулируешь вопрос, — это тоже хорошо.
+
+        Перед тем как спросить, загляни в [памятку по ошибкам](https://github.com/Raven390/petproject/blob/master/docs/errors.md) и попробуй [отладчик](https://github.com/Raven390/petproject/blob/master/docs/debugging.md).
+  - type: input
+    id: task
+    attributes:
+      label: Задача
+      description: Номер задачи, над которой работаешь
+      placeholder: "#7"
+    validations:
+      required: true
+  - type: textarea
+    id: doing
+    attributes:
+      label: Что делаю
+      description: Какой метод или шаг задачи
+      placeholder: Пишу метод grow в ArrayUtils
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Что ожидаю
+      placeholder: Массив длины 3 должен стать длины 4
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что получаю
+      description: Что происходит на самом деле
+      placeholder: Длина остаётся 3
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Текст ошибки
+      description: Скопируй из консоли целиком, не пересказывай. Если ошибки нет — оставь пустым.
+      render: text
+  - type: textarea
+    id: tried
+    attributes:
+      label: Что уже пробовал
+      placeholder: Поставил точку останова, вижу, что newLength = 3, но не понимаю почему
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Код
+      description: Кусок кода, о котором вопрос. Или ссылка на ветку, если уже запушил.
+      render: java

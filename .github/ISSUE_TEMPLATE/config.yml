@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🐞 Отладка в IntelliJ IDEA
+    url: https://github.com/Raven390/petproject/blob/master/docs/debugging.md
+    about: Как остановить программу на нужной строке и посмотреть, что внутри.
+  - name: 🧯 Как читать ошибки
+    url: https://github.com/Raven390/petproject/blob/master/docs/errors.md
+    about: Ошибки компиляции, stack trace, упавшие тесты.
+  - name: 📖 Словарик
+    url: https://github.com/Raven390/petproject/blob/master/docs/glossary.md
+    about: Все термины из задач и ревью простыми словами.

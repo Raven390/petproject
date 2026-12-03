@@ -1,0 +1,46 @@
+# Сборка и тесты на каждый PR и на каждый push в master.
+# Пока в репозитории нет pom.xml (до задачи 1, #4), проверка проходит без сборки.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  checks: write          # для отчёта по тестам
+  pull-requests: write   # для комментария с результатами тестов
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проект ещё не создан
+        if: hashFiles('pom.xml') == ''
+        run: echo "pom.xml не найден — сборку пропускаем. Появится после задачи 1 (#4)."
+
+      - name: Установить Java 21
+        if: hashFiles('pom.xml') != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Сборка и тесты
+        if: hashFiles('pom.xml') != ''
+        run: mvn -B --no-transfer-progress test
+
+      - name: Отчёт по тестам
+        if: always() && hashFiles('pom.xml') != ''
+        uses: mikepenz/action-junit-report@v5
+        with:
+          report_paths: '**/target/surefire-reports/TEST-*.xml'
+          check_name: Отчёт по тестам
+          detailed_summary: true
+          include_passed: true
+          annotate_only: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
