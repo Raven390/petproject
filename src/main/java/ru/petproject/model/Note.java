@@ -10,7 +10,7 @@ public class Note {
     public Note(String title, String content){
         this.title = title;
         this.content = content;
-        this.createdAt = LocalDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 
     public String getTitle() {
