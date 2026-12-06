@@ -7,32 +7,37 @@ public class ConsoleMenu {
 
     public void run() {
         while (true) {
-            printMenu();
-            Integer menu = readInt("Выберите пункт: ");
+            System.out.println(MENU);
+            int menu = readInt(PROMPT);
             switch (menu) {
-                case 1 -> System.out.println("Пока не реализовано.");
-                case 2 -> System.out.println("Пока не реализовано.");
-                case 3 -> System.out.println("Пока не реализовано.");
-                case 4 -> System.out.println("Пока не реализовано.");
+                case 1 -> System.out.println(NOT_RELEASED_MESSAGE);
+                case 2 -> System.out.println(NOT_RELEASED_MESSAGE);
+                case 3 -> System.out.println(NOT_RELEASED_MESSAGE);
+                case 4 -> System.out.println(NOT_RELEASED_MESSAGE);
                 case 0 -> {
-                    System.out.println("Выход из программы.");
+                    System.out.println(EXIT_MESSAGE);
                     return;
                 }
-                default -> System.out.println("Нет такого пункта меню.");
+                default -> System.out.println(UNKNOWN_MESSAGE);
             }
 
 
         }
     }
 
+    private static final String PROMPT = "Выберите пункт: ";
+    private static final String NOT_RELEASED_MESSAGE = "Пока не реализовано.";
+    private static final String EXIT_MESSAGE = "Выход из программы.";
+    private static final String UNKNOWN_MESSAGE = "Нет такого пункта меню.";
+    private static final String INCORRECT_NUMBER_MESSAGE = "Пожалуйста, введите корректное ЧИСЛО.";
 
-    private void printMenu() {
-        System.out.println("1. Создать заметку");
-        System.out.println("2. Список заметок");
-        System.out.println("3. Открыть заметку");
-        System.out.println("4. Удалить заметку");
-        System.out.println("0. Выход");
-    }
+    private static final String MENU = """
+        1. Создать заметку
+        2. Список заметок
+        3. Открыть заметку
+        4. Удалить заметку
+        0. Выход""";
+
 
 
     private String readLine(String prompt) {
@@ -45,9 +50,10 @@ public class ConsoleMenu {
         while (true) {
             System.out.print(prompt);
             try {
-                return Integer.parseInt(scanner.nextLine());
+                String input = scanner.nextLine();
+                return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println("Пожалуйста, введите корректное ЧИСЛО.");
+                System.out.println(INCORRECT_NUMBER_MESSAGE);
             }
         }
     }
