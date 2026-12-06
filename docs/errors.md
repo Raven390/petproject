@@ -125,4 +125,4 @@ org.opentest4j.AssertionFailedError: expected: <4> but was: <3>
 
 ---
 
-**Почитать:** [Обработка исключений и конструкция try…catch…finally](https://metanit.com/java/tutorial/2.10.php) — METANIT · 🇬🇧 [Analyze stack traces — IntelliJ IDEA](https://www.jetbrains.com/help/idea/analyzing-external-stacktraces.html)
+**Почитать:** [Исключения в Java: перехват и обработка](https://javarush.com/groups/posts/1943-iskljuchenija-perekhvat-i-obrabotka) — JavaRush · 🇬🇧 [Handling Exceptions in Java](https://hyperskill.org/university/java/handling-exceptions-in-java) — Hyperskill · 🇬🇧 [Analyze stack traces — IntelliJ IDEA](https://www.jetbrains.com/help/idea/analyzing-external-stacktraces.html)
