@@ -23,6 +23,7 @@ public class Note {
         return createdAt;
     }
 
+
     public void setTitle(String title) {
         this.title = title;
     }
