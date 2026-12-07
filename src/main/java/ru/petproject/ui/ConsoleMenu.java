@@ -14,6 +14,9 @@ public class ConsoleMenu {
     private static final String MESSAGE_USER_INPUT_UNKNOWN = "Нет такого пункта меню.";
     private static final String MESSAGE_USER_INPUT_INCORRECT_INT = "Пожалуйста, введите корректное ЧИСЛО.";
     private static final String MESSAGE_USER_INPUT_INCORRECT_STRING = "Название не может быть пустым.";
+    private static final String MESSAGE_USER_INPUT_TITLE = "Название: ";
+    private static final String MESSAGE_USER_INPUT_CONTENT = "Текст: ";
+    private static final String MESSAGE_USER_INPUT_NOTE_CREATED = "Заметка создана, индекс: %d";
     private static final String MENU = """
         1. Создать заметку
         2. Список заметок
@@ -31,15 +34,15 @@ public class ConsoleMenu {
             int parsedInput = readInt(PROMPT_USER_INPUT_MAIN_MENU);
             switch (parsedInput) {
                 case 1 -> {
-                    String newNoteTitle = readLine("Название: ").strip();
+                    String newNoteTitle = readLine(MESSAGE_USER_INPUT_TITLE).strip();
                     if (newNoteTitle.isEmpty()) {
                         System.out.println(MESSAGE_USER_INPUT_INCORRECT_STRING);
                         break;
                     }
-                    String newNoteContent = readLine("Текст: ").strip();
+                    String newNoteContent = readLine(MESSAGE_USER_INPUT_CONTENT).strip();
                     Note note = new Note(newNoteTitle, newNoteContent);
                     noteService.addNote(note);
-                    System.out.println("Заметка создана, индекс: " + (noteService.getSize() - 1));;
+                    System.out.println(MESSAGE_USER_INPUT_NOTE_CREATED.formatted(noteService.getSize() - 1));
                 }
                 case 2 -> System.out.println(MESSAGE_MAIN_MENU_NOT_RELEASED);
                 case 3 -> System.out.println(MESSAGE_MAIN_MENU_NOT_RELEASED);
