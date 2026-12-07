@@ -1,6 +1,5 @@
 package ru.petproject;
 
-import ru.petproject.model.Note;
 import ru.petproject.ui.ConsoleMenu;
 
 public class Main {
