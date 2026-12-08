@@ -46,4 +46,32 @@ class NoteServiceTest {
         assertEquals(noteService.getSize(), 7);
         assertEquals(noteService.getCapacity(), 9);
     }
+    @Test
+    void validIndexZero() {
+        // Arrange + Act
+        NoteService noteService = new NoteService();
+        // Assert
+        assertFalse(noteService.isValidIndex(0));
+    }
+    @Test
+    void validIndexThree() {
+        NoteService noteService = new NoteService();
+        noteService.addNote(new Note("A", ""));
+        noteService.addNote(new Note("B", ""));
+        noteService.addNote(new Note("C", ""));
+        //Assert
+        assertFalse(noteService.isValidIndex(-1));
+        assertTrue(noteService.isValidIndex(0));
+        assertTrue(noteService.isValidIndex(2));
+        assertFalse(noteService.isValidIndex(3));
+    }
+    @Test
+    void getNoteOrder() {
+        NoteService noteService = new NoteService();
+        for (int i = 0; i < 7; i++) {
+            Note note = new Note("%d".formatted(i), "");
+            noteService.addNote(note);
+            assertSame(noteService.getNote(i), note);
+        }
+    }
 }

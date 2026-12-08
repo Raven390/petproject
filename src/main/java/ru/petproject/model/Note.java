@@ -1,11 +1,13 @@
 package ru.petproject.model;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Note {
     private String title;
     private String content;
     private final LocalDateTime createdAt;
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     public Note(String title, String content){
         this.title = title;
@@ -33,6 +35,6 @@ public class Note {
 
     @Override
     public String toString() {
-        return "Note{title=" + title + ", content=" + content + ", createdAt=" + createdAt + "}";
+        return "Название: " + title + "\n" + "Текст:" + "\n" + content + "\n" + "Создана " + createdAt.format(DATE_FORMAT) + "}";
     }
 }

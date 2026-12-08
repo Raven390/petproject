@@ -3,6 +3,7 @@ package ru.petproject.service;
 import ru.petproject.model.Note;
 import ru.petproject.utils.ArrayUtils;
 
+
 public class NoteService {
     private Note[] notes = new Note[3];
     private int size = 0;
@@ -21,5 +22,13 @@ public class NoteService {
 
     int getCapacity() {
         return notes.length;
+    }
+
+    public boolean isValidIndex(int index) {
+        return index >= 0 && index < size;
+    }
+
+    public Note getNote(int index) {
+        return notes[index];
     }
 }
