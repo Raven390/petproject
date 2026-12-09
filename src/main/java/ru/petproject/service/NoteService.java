@@ -24,11 +24,22 @@ public class NoteService {
         return notes.length;
     }
 
+    public Note[] getNotes() { //для теста на arrayutils
+        return notes;
+    }
+
     public boolean isValidIndex(int index) {
         return index >= 0 && index < size;
     }
 
     public Note getNote(int index) {
         return notes[index];
+    }
+
+    public Note deleteNote(int index) {
+        Note deleted = notes[index];
+        ArrayUtils.removeAt(notes, size, index);
+        size--;
+        return deleted;
     }
 }

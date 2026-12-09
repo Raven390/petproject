@@ -29,6 +29,7 @@ public class ConsoleMenu {
     private static final String MESSAGE_USER_INPUT_EMPTY_NOTES = "Заметок пока нет.";
     private static final String MESSAGE_USER_INPUT_INDEX = "Индекс заметки: ";
     private static final String MESSAGE_USER_INPUT_INDEX_ERROR = "Ошибка: заметки с индексом %d не существует.";
+    private static final String MESSAGE_USER_INPUT_NOTE_DELETED = "Заметка «%s» удалена";
 
     public ConsoleMenu(NoteService noteService) {
         this.noteService = noteService;
@@ -72,7 +73,16 @@ public class ConsoleMenu {
                     String text = MESSAGE_OUTPUT_NOTE.formatted(parsedIndex, note);
                     System.out.println(text);
                 }
-                case 4 -> System.out.println(MESSAGE_MAIN_MENU_NOT_RELEASED);
+                case 4 -> {
+                    int parsedIndex = readInt(MESSAGE_USER_INPUT_INDEX);
+                    if (!noteService.isValidIndex(parsedIndex)) {
+                        System.out.println(MESSAGE_USER_INPUT_INDEX_ERROR.formatted(parsedIndex));
+                        break;
+                    }
+                    Note note = noteService.getNote(parsedIndex);
+                    noteService.deleteNote(parsedIndex);
+                    System.out.println(MESSAGE_USER_INPUT_NOTE_DELETED.formatted(note.getTitle()));
+                }
                 case 0 -> {
                     System.out.println(MESSAGE_MAIN_MENU_EXIT);
                     return;

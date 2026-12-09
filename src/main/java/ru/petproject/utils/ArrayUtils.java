@@ -14,4 +14,11 @@ public class ArrayUtils {
         }
         return newArray;
     }
+
+    public static void removeAt(Note[] array, int size, int index) {
+        for (int i = index; i < size - 1; i++) {
+            array[i] = array[i + 1];
+        }
+        array[size - 1] = null;
+    }
 }
