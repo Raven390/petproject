@@ -2,7 +2,7 @@ package ru.petproject.ui;
 
 import ru.petproject.model.Note;
 import ru.petproject.service.NoteService;
-import java.time.format.DateTimeFormatter;
+
 import java.util.Scanner;
 
 public class ConsoleMenu {
@@ -23,10 +23,13 @@ public class ConsoleMenu {
         3. Открыть заметку
         4. Удалить заметку
         0. Выход""";
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private static final String MESSAGE_OUTPUT_NOTE = """
+        Заметка %s \n%s
+        """;
     private static final String MESSAGE_USER_INPUT_EMPTY_NOTES = "Заметок пока нет.";
     private static final String MESSAGE_USER_INPUT_INDEX = "Индекс заметки: ";
     private static final String MESSAGE_USER_INPUT_INDEX_ERROR = "Ошибка: заметки с индексом %d не существует.";
+
     public ConsoleMenu(NoteService noteService) {
         this.noteService = noteService;
     }
@@ -51,10 +54,12 @@ public class ConsoleMenu {
                 case 2 -> {
                     for (int i = 0; i < noteService.getSize(); i++) {
                         Note note = noteService.getNote(i);
-                        System.out.print("[" + i +"] ");
+                        System.out.print("[" + i + "] ");
                         System.out.println(note.getTitle());
                     }
-                    System.out.println(MESSAGE_USER_INPUT_EMPTY_NOTES);
+                    if (noteService.getSize() <= 0) {
+                        System.out.println(MESSAGE_USER_INPUT_EMPTY_NOTES);
+                    }
                 }
 
                 case 3 -> {
@@ -64,12 +69,7 @@ public class ConsoleMenu {
                         break;
                     }
                     Note note = noteService.getNote(parsedIndex);
-                    String text = """
-        Заметка #%d
-        Название: %s
-        Дата создания: %s
-        Содержание: %s
-        """.formatted(parsedIndex, note.getTitle(), note.getCreatedAt().format(DATE_FORMAT),  note.getContent());
+                    String text = MESSAGE_OUTPUT_NOTE.formatted(parsedIndex, note);
                     System.out.println(text);
                 }
                 case 4 -> System.out.println(MESSAGE_MAIN_MENU_NOT_RELEASED);
