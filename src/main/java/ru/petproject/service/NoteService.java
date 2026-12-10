@@ -42,4 +42,14 @@ public class NoteService {
         size--;
         return deleted;
     }
+
+    public void editNote(int index, String newTitle, String newContent) {
+        if (!newTitle.isBlank()) {
+            notes[index].setTitle(newTitle.strip());
+        }
+        if (!newContent.isBlank()) {
+            notes[index].setContent(newContent.strip());
+        }
+    }
+
 }
