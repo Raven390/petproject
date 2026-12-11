@@ -8,37 +8,42 @@ import java.util.Scanner;
 public class ConsoleMenu {
     private final Scanner scanner = new Scanner(System.in);
     private final NoteService noteService;
-    private static final String PROMPT_USER_INPUT_MAIN_MENU = "\nВыберите пункт: ";
-    private static final String MESSAGE_MAIN_MENU_EXIT = "Выход из программы.";
-    private static final String MESSAGE_USER_INPUT_UNKNOWN = "Нет такого пункта меню.";
-    private static final String MESSAGE_USER_INPUT_INCORRECT_INT = "Пожалуйста, введите корректное ЧИСЛО.";
-    private static final String MESSAGE_USER_INPUT_INCORRECT_STRING = "Название не может быть пустым.";
-    private static final String MESSAGE_USER_INPUT_TITLE = "Название: ";
-    private static final String MESSAGE_USER_INPUT_CONTENT = "Текст: ";
-    private static final String MESSAGE_USER_INPUT_NOTE_CREATED = "Заметка создана, индекс: %d";
-    private static final String MENU = """
-        \n1. Создать заметку
-        2. Список заметок
-        3. Открыть заметку
-        4. Удалить заметку
-        5. Редактировать заметку
-        6. Найти заметку
-        0. Выход""";
-    private static final String MESSAGE_OUTPUT_NOTE = """
-        \nЗаметка %s \n%s
-        """;
-    private static final String MESSAGE_USER_INPUT_EMPTY_NOTES = "Заметок пока нет.";
-    private static final String MESSAGE_USER_INPUT_INDEX = "Индекс заметки: ";
-    private static final String MESSAGE_USER_INPUT_INDEX_ERROR = "Ошибка: заметки с индексом %d не существует.";
-    private static final String MESSAGE_USER_INPUT_NOTE_DELETED = "Заметка «%s» удалена";
-    private static final String MESSAGE_USER_INPUT_CURRENT = "\nТекущая заметка:\nНазвание: %s\nТекст: \n%s";
-    private static final String MESSAGE_USER_INPUT_NEW_TITLE = "\nНовое название (Enter — оставить как есть): ";
-    private static final String MESSAGE_USER_INPUT_NEW_CONTENT = "Новый текст (Enter — оставить как есть): \n";
-    private static final String MESSAGE_USER_INPUT_UPLOADED = "Заметка обновлена.";
-    private static final String MESSAGE_USER_INPUT_GET_INDEX_AND_TITLE = "[%d] %s";
-    private static final String MESSAGE_USER_INPUT_QUERY = "Что ищем: ";
-    private static final String MESSAGE_USER_INPUT_INCORRECT_QUERY = "Запрос не может быть пустым.";
-    private static final String MESSAGE_USER_INPUT_EMPTY_QUERY = "Ничего не найдено.";
+    // 1. Просят пользователя что-то ввести
+    private static final String PROMPT_MAIN_MENU = "\nВыберите пункт: ";
+    private static final String PROMPT_TITLE = "Название: ";
+    private static final String PROMPT_CONTENT = "Текст: ";
+    private static final String PROMPT_INDEX = "Индекс заметки: ";
+    private static final String PROMPT_NEW_TITLE = "\nНовое название (Enter — оставить как есть): ";
+    private static final String PROMPT_NEW_CONTENT = "Новый текст (Enter — оставить как есть): \n";
+    private static final String PROMPT_QUERY = "Что ищем: ";
+
+    // 2. Информационные
+    private static final String INFO_MENU = """
+    \n1. Создать заметку
+    2. Список заметок
+    3. Открыть заметку
+    4. Удалить заметку
+    5. Редактировать заметку
+    6. Найти заметку
+    0. Выход""";
+    private static final String INFO_EXIT = "Выход из программы.";
+    private static final String INFO_NOTE_CREATED = "Заметка создана, индекс: %d";
+    private static final String INFO_NOTE_UPLOADED = "Заметка обновлена.";
+    private static final String INFO_NOTE_DELETED = "Заметка «%s» удалена";
+    private static final String INFO_OUTPUT_NOTE = """
+    \nЗаметка %s \n%s
+    """;
+    private static final String INFO_CURRENT_NOTE = "\nТекущая заметка:\nНазвание: %s\nТекст: \n%s";
+    private static final String INFO_NOTE_LIST_ITEM = "[%d] %s";
+    private static final String INFO_NO_NOTES = "Заметок пока нет.";
+    private static final String INFO_NOTHING_FOUND = "Ничего не найдено.";
+
+    // 3. Сообщения об ошибках
+    private static final String ERROR_UNKNOWN_MENU_ITEM = "Нет такого пункта меню.";
+    private static final String ERROR_INVALID_NUMBER = "Пожалуйста, введите корректное ЧИСЛО.";
+    private static final String ERROR_EMPTY_TITLE = "Название не может быть пустым.";
+    private static final String ERROR_EMPTY_QUERY = "Запрос не может быть пустым.";
+    private static final String ERROR_INDEX_NOT_FOUND = "Ошибка: заметки с индексом %d не существует.";
 
     public ConsoleMenu(NoteService noteService) {
         this.noteService = noteService;
@@ -46,85 +51,85 @@ public class ConsoleMenu {
 
     public void run() {
         while (true) {
-            System.out.println(MENU);
-            int parsedInput = readInt(PROMPT_USER_INPUT_MAIN_MENU);
+            System.out.println(INFO_MENU);
+            int parsedInput = readInt(PROMPT_MAIN_MENU);
             switch (parsedInput) {
                 case 1 -> {
-                    String newNoteTitle = readLine(MESSAGE_USER_INPUT_TITLE);
+                    String newNoteTitle = readLine(PROMPT_TITLE);
                     if (newNoteTitle.isEmpty()) {
-                        System.out.println(MESSAGE_USER_INPUT_INCORRECT_STRING);
+                        System.out.println(ERROR_EMPTY_TITLE);
                         break;
                     }
-                    String newNoteContent = readLine(MESSAGE_USER_INPUT_CONTENT);
+                    String newNoteContent = readLine(PROMPT_CONTENT);
                     Note note = new Note(newNoteTitle, newNoteContent);
                     noteService.addNote(note);
-                    System.out.println(MESSAGE_USER_INPUT_NOTE_CREATED.formatted(noteService.getSize() - 1));
+                    System.out.println(INFO_NOTE_CREATED.formatted(noteService.getSize() - 1));
                 }
 
                 case 2 -> {
                     for (int i = 0; i < noteService.getSize(); i++) {
                         Note note = noteService.getNote(i);
-                        System.out.println(MESSAGE_USER_INPUT_GET_INDEX_AND_TITLE.formatted(i, note.getTitle()));
+                        System.out.println(INFO_NOTE_LIST_ITEM.formatted(i, note.getTitle()));
                     }
                     if (noteService.getSize() <= 0) {
-                        System.out.println(MESSAGE_USER_INPUT_EMPTY_NOTES);
+                        System.out.println(INFO_NO_NOTES);
                     }
                 }
 
                 case 3 -> {
-                    int parsedIndex = readInt(MESSAGE_USER_INPUT_INDEX);
+                    int parsedIndex = readInt(PROMPT_INDEX);
                     if (!noteService.isValidIndex(parsedIndex)) {
-                        System.out.println(MESSAGE_USER_INPUT_INDEX_ERROR.formatted(parsedIndex));
+                        System.out.println(ERROR_INDEX_NOT_FOUND.formatted(parsedIndex));
                         break;
                     }
                     Note note = noteService.getNote(parsedIndex);
-                    String text = MESSAGE_OUTPUT_NOTE.formatted(parsedIndex, note);
+                    String text = INFO_OUTPUT_NOTE.formatted(parsedIndex, note);
                     System.out.println(text);
                 }
                 case 4 -> {
-                    int parsedIndex = readInt(MESSAGE_USER_INPUT_INDEX);
+                    int parsedIndex = readInt(PROMPT_INDEX);
                     if (!noteService.isValidIndex(parsedIndex)) {
-                        System.out.println(MESSAGE_USER_INPUT_INDEX_ERROR.formatted(parsedIndex));
+                        System.out.println(ERROR_INDEX_NOT_FOUND.formatted(parsedIndex));
                         break;
                     }
                     Note note = noteService.getNote(parsedIndex);
                     noteService.deleteNote(parsedIndex);
-                    System.out.println(MESSAGE_USER_INPUT_NOTE_DELETED.formatted(note.getTitle()));
+                    System.out.println(INFO_NOTE_DELETED.formatted(note.getTitle()));
                 }
                 case 5 -> {
-                    int parsedIndex = readInt(MESSAGE_USER_INPUT_INDEX);
+                    int parsedIndex = readInt(PROMPT_INDEX);
                     if (!noteService.isValidIndex(parsedIndex)) {
-                        System.out.println(MESSAGE_USER_INPUT_INDEX_ERROR.formatted(parsedIndex));
+                        System.out.println(ERROR_INDEX_NOT_FOUND.formatted(parsedIndex));
                         break;
                     }
                     Note note = noteService.getNote(parsedIndex);
-                    System.out.println(MESSAGE_USER_INPUT_CURRENT.formatted(note.getTitle(), note.getContent()));
-                    String newTitle = readLine(MESSAGE_USER_INPUT_NEW_TITLE);
-                    String newContent = readLine(MESSAGE_USER_INPUT_NEW_CONTENT);
+                    System.out.println(INFO_CURRENT_NOTE.formatted(note.getTitle(), note.getContent()));
+                    String newTitle = readLine(PROMPT_NEW_TITLE);
+                    String newContent = readLine(PROMPT_NEW_CONTENT);
                     noteService.editNote(parsedIndex, newTitle, newContent);
-                    System.out.println(MESSAGE_USER_INPUT_UPLOADED);
+                    System.out.println(INFO_NOTE_UPLOADED);
                 }
                 case 6 -> {
-                    String query = readLine(MESSAGE_USER_INPUT_QUERY);
+                    String query = readLine(PROMPT_QUERY);
                     if (query.isEmpty()) {
-                        System.out.print(MESSAGE_USER_INPUT_INCORRECT_QUERY);
+                        System.out.print(ERROR_EMPTY_QUERY);
                         break;
                     }
-                    int[] found = noteService.findByTitle(query);
+                    int[] found = noteService.findByTitleSingleLoop(query);
                     if (found.length == 0) {
-                        System.out.print(MESSAGE_USER_INPUT_EMPTY_QUERY);
+                        System.out.print(INFO_NOTHING_FOUND);
                         break;
                     }
                     for (int i = 0; i < found.length; i++) {
                         Note note = noteService.getNote(found[i]);
-                        System.out.println(MESSAGE_USER_INPUT_GET_INDEX_AND_TITLE.formatted(i, note.getTitle()));
+                        System.out.println(INFO_NOTE_LIST_ITEM.formatted(found[i], note.getTitle()));
                     }
                 }
                 case 0 -> {
-                    System.out.println(MESSAGE_MAIN_MENU_EXIT);
+                    System.out.println(INFO_EXIT);
                     return;
                 }
-                default -> System.out.println(MESSAGE_USER_INPUT_UNKNOWN);
+                default -> System.out.println(ERROR_UNKNOWN_MENU_ITEM);
             }
 
 
@@ -142,10 +147,10 @@ public class ConsoleMenu {
         while (true) {
             System.out.print(prompt);
             try {
-                String input = scanner.nextLine();
+                String input = scanner.nextLine().strip();
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println(MESSAGE_USER_INPUT_INCORRECT_INT);
+                System.out.println(ERROR_INVALID_NUMBER);
             }
         }
     }

@@ -1,5 +1,7 @@
 package ru.petproject.service;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import ru.petproject.model.Note;
 
@@ -82,7 +84,7 @@ class NoteServiceTest {
     }
 
     @Test
-    void getNoteOrder2() {
+    void deleteNoteSize() {
         NoteService noteService = new NoteService();
         for (int i = 0; i < 7; i++) {
             noteService.addNote(new Note("Example", ""));
@@ -93,7 +95,7 @@ class NoteServiceTest {
     }
 
     @Test
-    void getNoteOrder3() {
+    void deleteNoteReturnsNote() {
         NoteService noteService = new NoteService();
         noteService.addNote(new Note("Example", ""));
         Note notDeletedNoteYet = noteService.getNote(0);
@@ -102,7 +104,7 @@ class NoteServiceTest {
     }
 
     @Test
-    void getNoteOrder4() {
+    void addAfterDelete() {
         NoteService noteService = new NoteService();
         Note note = new Note("Example", "");
         noteService.addNote(note);
@@ -197,73 +199,52 @@ class NoteServiceTest {
 
     }
 
-    @Test
-    void findByTitle1() {
-        NoteService noteService = new NoteService();
-        Note note0 = new Note("Покупки", "");
-        noteService.addNote(note0);
-        Note note1 = new Note("Идеи", "");
-        noteService.addNote(note1);
-        Note note2 = new Note("ПОКУПКИ на неделю", "");
-        noteService.addNote(note2);
-        Note note3 = new Note("Книги", "");
-        noteService.addNote(note3);
-        int[] result = noteService.findByTitle("пок");
-        assertArrayEquals(new int[]{0, 2}, result);
-    }
 
-    @Test
-    void findByTitle2() {
-        NoteService noteService = new NoteService();
-        Note note0 = new Note("Покупки", "");
-        noteService.addNote(note0);
-        Note note1 = new Note("Идеи", "");
-        noteService.addNote(note1);
-        Note note2 = new Note("ПОКУПКИ на неделю", "");
-        noteService.addNote(note2);
-        Note note3 = new Note("Книги", "");
-        noteService.addNote(note3);
-        int[] result = noteService.findByTitle("книги");
-        assertArrayEquals(new int[]{3}, result);
-    }
+    @Nested
+    class FindByTitleTests {
+        private NoteService noteService;
 
-    @Test
-    void findByTitle3() {
-        NoteService noteService = new NoteService();
-        Note note0 = new Note("Покупки", "");
-        noteService.addNote(note0);
-        Note note1 = new Note("Идеи", "");
-        noteService.addNote(note1);
-        Note note2 = new Note("ПОКУПКИ на неделю", "");
-        noteService.addNote(note2);
-        Note note3 = new Note("Книги", "");
-        noteService.addNote(note3);
-        int[] result = noteService.findByTitle("xyz");
-        assertArrayEquals(new int[]{}, result);
-    }
+        @BeforeEach
+        void setUp() {
+            noteService = new NoteService();
+            noteService.addNote(new Note("Покупки", ""));
+            noteService.addNote(new Note("Идеи", ""));
+            noteService.addNote(new Note("ПОКУПКИ на неделю", ""));
+            noteService.addNote(new Note("Книги", ""));
+        }
 
-    @Test
-    void findByTitle4() {
-        NoteService noteService = new NoteService();
-        int[] result = noteService.findByTitle("xyz");
-        assertArrayEquals(new int[]{}, result);
-    }
+        @Test
+        void findByTitlePartial() {
+            int[] result = noteService.findByTitleSingleLoop("пок");
+            assertArrayEquals(new int[]{0, 2}, result);
+        }
 
-    @Test
-    void findByTitle5() {
-        NoteService noteService = new NoteService();
-        Note note0 = new Note("Покупки", "");
-        noteService.addNote(note0);
-        Note note1 = new Note("Идеи", "");
-        noteService.addNote(note1);
-        Note note2 = new Note("ПОКУПКИ на неделю", "");
-        noteService.addNote(note2);
-        Note note3 = new Note("Книги", "");
-        noteService.addNote(note3);
-        int[] result = noteService.findByTitle("пок");
-        assertArrayEquals(new int[]{0, 2}, result);
-        noteService.deleteNote(0);
-        int[] newResult = noteService.findByTitle("пок");
-        assertArrayEquals(new int[]{1}, newResult);
+        @Test
+        void findByTitleFull() {
+            int[] result = noteService.findByTitleSingleLoop("книги");
+            assertArrayEquals(new int[]{3}, result);
+        }
+
+        @Test
+        void findByTitleNoMatch() {
+            int[] result = noteService.findByTitleSingleLoop("xyz");
+            assertArrayEquals(new int[]{}, result);
+        }
+
+        @Test
+        void findByTitleEmptyService() {
+            NoteService emptyService = new NoteService();
+            int[] result = emptyService.findByTitleSingleLoop("xyz");
+            assertArrayEquals(new int[]{}, result);
+        }
+
+        @Test
+        void findByTitleAfterDelete() {
+            int[] result = noteService.findByTitleSingleLoop("пок");
+            assertArrayEquals(new int[]{0, 2}, result);
+            noteService.deleteNote(0);
+            int[] newResult = noteService.findByTitleSingleLoop("пок");
+            assertArrayEquals(new int[]{1}, newResult);
+        }
     }
 }
