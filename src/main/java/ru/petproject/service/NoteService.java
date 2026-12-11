@@ -52,4 +52,27 @@ public class NoteService {
         }
     }
 
+    public int[] findByTitle(String query) {
+        int count = 0;
+        try {
+            for (int i = 0; i < size; i++) {
+                Note note = notes[i];
+                if (note.getTitle().toLowerCase().contains(query.toLowerCase())) {
+                    count++;
+                }
+            }
+        } catch (NullPointerException e) {
+            return new int[0];
+        }
+        int[] found = new int[count];
+        count = 0;
+        for (int i = 0; i < size; i++) {
+            Note note = notes[i];
+            if (note.getTitle().toLowerCase().contains(query.toLowerCase())) {
+                found[count] = i;
+                count++;
+            }
+        }
+        return found;
+    }
 }

@@ -22,6 +22,7 @@ public class ConsoleMenu {
         3. Открыть заметку
         4. Удалить заметку
         5. Редактировать заметку
+        6. Найти заметку
         0. Выход""";
     private static final String MESSAGE_OUTPUT_NOTE = """
         \nЗаметка %s \n%s
@@ -35,6 +36,9 @@ public class ConsoleMenu {
     private static final String MESSAGE_USER_INPUT_NEW_CONTENT = "Новый текст (Enter — оставить как есть): \n";
     private static final String MESSAGE_USER_INPUT_UPLOADED = "Заметка обновлена.";
     private static final String MESSAGE_USER_INPUT_GET_INDEX_AND_TITLE = "[%d] %s";
+    private static final String MESSAGE_USER_INPUT_QUERY = "Что ищем: ";
+    private static final String MESSAGE_USER_INPUT_INCORRECT_QUERY = "Запрос не может быть пустым.";
+    private static final String MESSAGE_USER_INPUT_EMPTY_QUERY = "Ничего не найдено.";
 
     public ConsoleMenu(NoteService noteService) {
         this.noteService = noteService;
@@ -46,12 +50,12 @@ public class ConsoleMenu {
             int parsedInput = readInt(PROMPT_USER_INPUT_MAIN_MENU);
             switch (parsedInput) {
                 case 1 -> {
-                    String newNoteTitle = readLine(MESSAGE_USER_INPUT_TITLE).strip();
+                    String newNoteTitle = readLine(MESSAGE_USER_INPUT_TITLE);
                     if (newNoteTitle.isEmpty()) {
                         System.out.println(MESSAGE_USER_INPUT_INCORRECT_STRING);
                         break;
                     }
-                    String newNoteContent = readLine(MESSAGE_USER_INPUT_CONTENT).strip();
+                    String newNoteContent = readLine(MESSAGE_USER_INPUT_CONTENT);
                     Note note = new Note(newNoteTitle, newNoteContent);
                     noteService.addNote(note);
                     System.out.println(MESSAGE_USER_INPUT_NOTE_CREATED.formatted(noteService.getSize() - 1));
@@ -95,10 +99,26 @@ public class ConsoleMenu {
                     }
                     Note note = noteService.getNote(parsedIndex);
                     System.out.println(MESSAGE_USER_INPUT_CURRENT.formatted(note.getTitle(), note.getContent()));
-                    String newTitle = readLine(MESSAGE_USER_INPUT_NEW_TITLE).strip();
-                    String newContent = readLine(MESSAGE_USER_INPUT_NEW_CONTENT).strip();
+                    String newTitle = readLine(MESSAGE_USER_INPUT_NEW_TITLE);
+                    String newContent = readLine(MESSAGE_USER_INPUT_NEW_CONTENT);
                     noteService.editNote(parsedIndex, newTitle, newContent);
                     System.out.println(MESSAGE_USER_INPUT_UPLOADED);
+                }
+                case 6 -> {
+                    String query = readLine(MESSAGE_USER_INPUT_QUERY);
+                    if (query.isEmpty()) {
+                        System.out.print(MESSAGE_USER_INPUT_INCORRECT_QUERY);
+                        break;
+                    }
+                    int[] found = noteService.findByTitle(query);
+                    if (found.length == 0) {
+                        System.out.print(MESSAGE_USER_INPUT_EMPTY_QUERY);
+                        break;
+                    }
+                    for (int i = 0; i < found.length; i++) {
+                        Note note = noteService.getNote(found[i]);
+                        System.out.println(MESSAGE_USER_INPUT_GET_INDEX_AND_TITLE.formatted(i, note.getTitle()));
+                    }
                 }
                 case 0 -> {
                     System.out.println(MESSAGE_MAIN_MENU_EXIT);
@@ -114,7 +134,7 @@ public class ConsoleMenu {
 
     private String readLine(String prompt) {
         System.out.print(prompt);
-        return scanner.nextLine();
+        return scanner.nextLine().strip();
     }
 
 
@@ -122,7 +142,7 @@ public class ConsoleMenu {
         while (true) {
             System.out.print(prompt);
             try {
-                String input = scanner.nextLine().strip();
+                String input = scanner.nextLine();
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
                 System.out.println(MESSAGE_USER_INPUT_INCORRECT_INT);

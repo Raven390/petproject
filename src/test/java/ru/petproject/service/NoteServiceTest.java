@@ -139,6 +139,7 @@ class NoteServiceTest {
         assertNotEquals(oldContent, newContent);
         assertEquals(oldTitle, newTitle);
     }
+
     @Test
     void editNoteNoChanges() {
         NoteService noteService = new NoteService();
@@ -152,6 +153,7 @@ class NoteServiceTest {
         assertEquals(oldContent, newContent);
         assertEquals(oldTitle, newTitle);
     }
+
     @Test
     void editNoteNoSpaces() {
         NoteService noteService = new NoteService();
@@ -162,8 +164,9 @@ class NoteServiceTest {
         String newContent = note.getContent();
         String newTitle = note.getTitle();
         assertEquals(oldContent, newContent);
-        assertEquals(newTitle, "Новое");
+        assertEquals("Новое", newTitle);
     }
+
     @Test
     void editNoteNoSetCreatedAt() {
         NoteService noteService = new NoteService();
@@ -174,6 +177,7 @@ class NoteServiceTest {
         String newCreatedAt = note.getCreatedAt().toString();
         assertEquals(oldCreatedAt, newCreatedAt);
     }
+
     @Test
     void editNoteNeighborhoods() {
         NoteService noteService = new NoteService();
@@ -191,5 +195,75 @@ class NoteServiceTest {
         assertSame(oldNote0, newNote0);
         assertSame(oldNote2, newNote2);
 
+    }
+
+    @Test
+    void findByTitle1() {
+        NoteService noteService = new NoteService();
+        Note note0 = new Note("Покупки", "");
+        noteService.addNote(note0);
+        Note note1 = new Note("Идеи", "");
+        noteService.addNote(note1);
+        Note note2 = new Note("ПОКУПКИ на неделю", "");
+        noteService.addNote(note2);
+        Note note3 = new Note("Книги", "");
+        noteService.addNote(note3);
+        int[] result = noteService.findByTitle("пок");
+        assertArrayEquals(new int[]{0, 2}, result);
+    }
+
+    @Test
+    void findByTitle2() {
+        NoteService noteService = new NoteService();
+        Note note0 = new Note("Покупки", "");
+        noteService.addNote(note0);
+        Note note1 = new Note("Идеи", "");
+        noteService.addNote(note1);
+        Note note2 = new Note("ПОКУПКИ на неделю", "");
+        noteService.addNote(note2);
+        Note note3 = new Note("Книги", "");
+        noteService.addNote(note3);
+        int[] result = noteService.findByTitle("книги");
+        assertArrayEquals(new int[]{3}, result);
+    }
+
+    @Test
+    void findByTitle3() {
+        NoteService noteService = new NoteService();
+        Note note0 = new Note("Покупки", "");
+        noteService.addNote(note0);
+        Note note1 = new Note("Идеи", "");
+        noteService.addNote(note1);
+        Note note2 = new Note("ПОКУПКИ на неделю", "");
+        noteService.addNote(note2);
+        Note note3 = new Note("Книги", "");
+        noteService.addNote(note3);
+        int[] result = noteService.findByTitle("xyz");
+        assertArrayEquals(new int[]{}, result);
+    }
+
+    @Test
+    void findByTitle4() {
+        NoteService noteService = new NoteService();
+        int[] result = noteService.findByTitle("xyz");
+        assertArrayEquals(new int[]{}, result);
+    }
+
+    @Test
+    void findByTitle5() {
+        NoteService noteService = new NoteService();
+        Note note0 = new Note("Покупки", "");
+        noteService.addNote(note0);
+        Note note1 = new Note("Идеи", "");
+        noteService.addNote(note1);
+        Note note2 = new Note("ПОКУПКИ на неделю", "");
+        noteService.addNote(note2);
+        Note note3 = new Note("Книги", "");
+        noteService.addNote(note3);
+        int[] result = noteService.findByTitle("пок");
+        assertArrayEquals(new int[]{0, 2}, result);
+        noteService.deleteNote(0);
+        int[] newResult = noteService.findByTitle("пок");
+        assertArrayEquals(new int[]{1}, newResult);
     }
 }
