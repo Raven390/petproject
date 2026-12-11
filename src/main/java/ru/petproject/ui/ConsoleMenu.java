@@ -19,20 +19,18 @@ public class ConsoleMenu {
 
     // 2. Информационные
     private static final String INFO_MENU = """
-    \n1. Создать заметку
-    2. Список заметок
-    3. Открыть заметку
-    4. Удалить заметку
-    5. Редактировать заметку
-    6. Найти заметку
-    0. Выход""";
+        \n1. Создать заметку
+        2. Список заметок
+        3. Открыть заметку
+        4. Удалить заметку
+        5. Редактировать заметку
+        6. Найти заметку
+        0. Выход""";
     private static final String INFO_EXIT = "Выход из программы.";
     private static final String INFO_NOTE_CREATED = "Заметка создана, индекс: %d";
     private static final String INFO_NOTE_UPLOADED = "Заметка обновлена.";
     private static final String INFO_NOTE_DELETED = "Заметка «%s» удалена";
-    private static final String INFO_OUTPUT_NOTE = """
-    \nЗаметка %s \n%s
-    """;
+    private static final String INFO_OUTPUT_NOTE = "\nЗаметка %s \n%s";
     private static final String INFO_CURRENT_NOTE = "\nТекущая заметка:\nНазвание: %s\nТекст: \n%s";
     private static final String INFO_NOTE_LIST_ITEM = "[%d] %s";
     private static final String INFO_NO_NOTES = "Заметок пока нет.";

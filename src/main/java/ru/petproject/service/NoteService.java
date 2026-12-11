@@ -56,49 +56,18 @@ public class NoteService {
         if (query == null) {
             return new int[0];
         }
-        int[] found = new int[size];
-        int count = 0;
+        int[] tempArray = new int[size];
+        int foundNotesCount = 0;
         for (int i = 0; i < size; i++) {
             Note note = notes[i];
-            if (note.getTitle().toLowerCase().contains(query.toLowerCase())) {
-                String noteTitle = note.getTitle().toLowerCase();
-                if (noteTitle.contains(query.toLowerCase())) {
-                    found[count] = i;
-                    count++;
-                }
+            String noteTitle = note.getTitle().toLowerCase();
+            if (noteTitle.contains(query.toLowerCase())) {
+                tempArray[foundNotesCount] = i;
+                foundNotesCount++;
             }
         }
-        int[] foundWithoutNull = new int[count];
-        System.arraycopy(found, 0, foundWithoutNull, 0, count);
-        return foundWithoutNull;
+        int[] resultArray = new int[foundNotesCount];
+        System.arraycopy(tempArray, 0, resultArray, 0, foundNotesCount);
+        return resultArray;
     }
-
-//    public int[] findByTitle(String query) {
-//        if (query == null) {
-//            return new int[0];
-//        }
-//        int count = 0;
-//        for (int i = 0; i < size; i++) {
-//            Note note = notes[i];
-//            if (note.getTitle().toLowerCase().contains(query.toLowerCase())) {
-//                String noteTitle = note.getTitle().toLowerCase();
-//                if (noteTitle.contains(query.toLowerCase())) {
-//                    count++;
-//                }
-//            }
-//        }
-//        int[] found = new int[count];
-//        int indexOfTitle = 0;
-//        for (int i = 0; i < size; i++) {
-//            Note note = notes[i];
-//            if (note.getTitle().toLowerCase().contains(query.toLowerCase())) {
-//                String noteTitle = note.getTitle().toLowerCase();
-//                if (noteTitle.contains(query.toLowerCase())) {
-//                    found[indexOfTitle] = i;
-//                    indexOfTitle++;
-//                }
-//            }
-//        }
-//        return found;
-//    }
 }
