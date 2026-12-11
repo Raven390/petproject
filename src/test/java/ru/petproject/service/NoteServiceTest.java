@@ -111,4 +111,85 @@ class NoteServiceTest {
         noteService.addNote(note);
         assertEquals(noteService.getNote(0), note);
     }
+
+    @Test
+    void editNoteTitle() {
+        NoteService noteService = new NoteService();
+        Note note = new Note("Старое", "");
+        noteService.addNote(note);
+        String oldTitle = note.getTitle();
+        String oldContent = note.getContent();
+        noteService.editNote(0, "Новое", "");
+        String newTitle = note.getTitle();
+        String newContent = note.getContent();
+        assertNotEquals(oldTitle, newTitle);
+        assertEquals(oldContent, newContent);
+    }
+
+    @Test
+    void editNoteContent() {
+        NoteService noteService = new NoteService();
+        Note note = new Note("", "Старый контент");
+        noteService.addNote(note);
+        String oldContent = note.getContent();
+        String oldTitle = note.getTitle();
+        noteService.editNote(0, "", "Новый текст");
+        String newContent = note.getContent();
+        String newTitle = note.getTitle();
+        assertNotEquals(oldContent, newContent);
+        assertEquals(oldTitle, newTitle);
+    }
+    @Test
+    void editNoteNoChanges() {
+        NoteService noteService = new NoteService();
+        Note note = new Note("Название3000", "Контентище5000");
+        noteService.addNote(note);
+        String oldContent = note.getContent();
+        String oldTitle = note.getTitle();
+        noteService.editNote(0, "         ", "         ");
+        String newContent = note.getContent();
+        String newTitle = note.getTitle();
+        assertEquals(oldContent, newContent);
+        assertEquals(oldTitle, newTitle);
+    }
+    @Test
+    void editNoteNoSpaces() {
+        NoteService noteService = new NoteService();
+        Note note = new Note("Название3000", "Контентище5000");
+        noteService.addNote(note);
+        String oldContent = note.getContent();
+        noteService.editNote(0, "     Новое    ", "         ");
+        String newContent = note.getContent();
+        String newTitle = note.getTitle();
+        assertEquals(oldContent, newContent);
+        assertEquals(newTitle, "Новое");
+    }
+    @Test
+    void editNoteNoSetCreatedAt() {
+        NoteService noteService = new NoteService();
+        Note note = new Note("Название3000", "Контентище5000");
+        noteService.addNote(note);
+        String oldCreatedAt = note.getCreatedAt().toString();
+        noteService.editNote(0, "     Новое    ", "         ");
+        String newCreatedAt = note.getCreatedAt().toString();
+        assertEquals(oldCreatedAt, newCreatedAt);
+    }
+    @Test
+    void editNoteNeighborhoods() {
+        NoteService noteService = new NoteService();
+        Note note0 = new Note("A", "B");
+        noteService.addNote(note0);
+        Note note1 = new Note("C", "D");
+        noteService.addNote(note1);
+        Note note2 = new Note("E", "F");
+        noteService.addNote(note2);
+        Note oldNote0 = noteService.getNote(0);
+        Note oldNote2 = noteService.getNote(2);
+        noteService.editNote(1, "     G    ", "  H       ");
+        Note newNote0 = noteService.getNote(0);
+        Note newNote2 = noteService.getNote(2);
+        assertSame(oldNote0, newNote0);
+        assertSame(oldNote2, newNote2);
+
+    }
 }
