@@ -52,4 +52,22 @@ public class NoteService {
         }
     }
 
+    public int[] findByTitleSingleLoop(String query) {
+        if (query == null) {
+            return new int[0];
+        }
+        int[] tempArray = new int[size];
+        int foundNotesCount = 0;
+        for (int i = 0; i < size; i++) {
+            Note note = notes[i];
+            String noteTitle = note.getTitle().toLowerCase();
+            if (noteTitle.contains(query.toLowerCase())) {
+                tempArray[foundNotesCount] = i;
+                foundNotesCount++;
+            }
+        }
+        int[] resultArray = new int[foundNotesCount];
+        System.arraycopy(tempArray, 0, resultArray, 0, foundNotesCount);
+        return resultArray;
+    }
 }
