@@ -102,7 +102,43 @@ jobs:
                 '```',
               ].join('\n');
             } else if (bonus.includes(n)) {
-              text = `## ⭐ Бонусная задача «${await issueTitle(n)}» закрыта!\n\nОтличная работа сверх программы. 🚀`;
+              // Бонусы делаются между основными задачами, поэтому подсказываем, куда идти дальше:
+              // первая незакрытая задача основного пути и бонусы, которые ещё остались.
+              const isOpen = async (num) => {
+                const { data } = await github.rest.issues.get({ ...context.repo, issue_number: num });
+                return data.state === 'open';
+              };
+              let nextMain = null;
+              for (const t of mainPath) {
+                if (await isOpen(t)) { nextMain = t; break; }
+              }
+              const bonusLeft = [];
+              for (const b of bonus) {
+                if (b !== n && await isOpen(b)) bonusLeft.push(b);
+              }
+
+              const lines = [
+                `## ⭐ Бонусная задача «${await issueTitle(n)}» закрыта!`,
+                '',
+                'Отличная работа сверх программы. 🚀',
+              ];
+              if (bonusLeft.length > 0) {
+                lines.push('', `Ещё остались бонусы: ${bonusLeft.map(b => '#' + b).join(', ')}. Они необязательные.`);
+              }
+              if (nextMain !== null) {
+                lines.push(
+                  '',
+                  `Следующая основная задача — **#${nextMain} ${await issueTitle(nextMain)}**.`,
+                  '',
+                  'Не забудь начать её от свежего `master`:',
+                  '```bash',
+                  'git checkout master',
+                  'git pull',
+                  `git checkout -b issue-${nextMain}`,
+                  '```',
+                );
+              }
+              text = lines.join('\n');
             } else {
               text = '## 🎉 PR влит!';
             }
