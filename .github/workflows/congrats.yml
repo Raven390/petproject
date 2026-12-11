@@ -20,8 +20,20 @@ jobs:
       - uses: actions/github-script@v7
         with:
           script: |
-            // Номера задач основного этапа по порядку выполнения.
-            const mainPath = [4, 5, 6, 7, 8, 9, 3];
+            // Этапы и номера их задач (issues) по порядку выполнения.
+            const stages = [
+              { name: 'Основы: классы, массивы, ввод', tasks: [4, 5, 6, 7, 8, 9, 3],
+                done: 'Консольные заметки готовы: создание, список, просмотр, удаление и редактирование, всё на массивах и с тестами. Это настоящая работающая программа, написанная с нуля. 💪' },
+              { name: 'Чистый код', tasks: [21, 22, 23],
+                done: 'Программа делает то же самое, но код читается легко: вывод по спецификации, короткое меню, понятные тесты. 🧹' },
+              { name: 'Коллекции и файлы', tasks: [24, 25, 26, 27, 28],
+                done: 'Заметки живут в `ArrayList` и больше не пропадают после выхода: программа сохраняет их в файл. 💾' },
+              { name: 'Категории', tasks: [29, 30, 31, 32],
+                done: 'У заметок есть категории: `enum`, хранение в файле, выбор при создании и редактировании. 🏷️' },
+              { name: 'Интерфейсы', tasks: [33, 34, 35],
+                done: 'Сервис работает через интерфейс `NoteRepository` и не знает, где лежат заметки. 🧩' },
+            ];
+            const mainPath = stages.flatMap(s => s.tasks);
             const bonus = [10, 11, 12, 13];
 
             const pr = context.payload.pull_request;
@@ -43,20 +55,42 @@ jobs:
             const pos = mainPath.indexOf(n);
 
             if (pos === mainPath.length - 1) {
+              const last = stages[stages.length - 1];
               text = [
-                `## 🏆 Основной этап пройден — задача ${pos + 1} из ${mainPath.length}!`,
+                `## 🏆 Все задачи пройдены — ${mainPath.length} из ${mainPath.length}!`,
                 '',
-                'Консольные заметки готовы: создание, список, просмотр, удаление и редактирование, всё на массивах и с тестами. Это настоящая работающая программа, написанная с нуля. 💪',
+                '🟩'.repeat(mainPath.length),
                 '',
-                `Хочется ещё практики — бонусные задачи ⭐: ${bonus.map(b => '#' + b).join(', ')}.`,
+                last.done,
+                '',
+                'От консольного меню на массиве до сервиса с хранилищем в файле за интерфейсом — это уже настоящий проект. Отличная работа! 🚀',
               ].join('\n');
             } else if (pos >= 0) {
               const next = mainPath[pos + 1];
-              const done = '🟩'.repeat(pos + 1) + '⬜'.repeat(mainPath.length - pos - 1);
+              const progress = '🟩'.repeat(pos + 1) + '⬜'.repeat(mainPath.length - pos - 1);
+              const stageIndex = stages.findIndex(s => s.tasks.includes(n));
+              const stage = stages[stageIndex];
+              const stageDone = stage.tasks[stage.tasks.length - 1] === n;
+              const header = stageDone
+                ? [
+                    `## 🏅 Этап ${stageIndex + 1} «${stage.name}» пройден — задача ${pos + 1} из ${mainPath.length}!`,
+                    '',
+                    progress,
+                    '',
+                    stage.done,
+                    '',
+                    ...(stageIndex === 0
+                      ? [`Хочется ещё практики — бонусные задачи ⭐: ${bonus.map(b => '#' + b).join(', ')}.`, '']
+                      : []),
+                    `Дальше — этап ${stageIndex + 2} «${stages[stageIndex + 1].name}».`,
+                  ]
+                : [
+                    `## 🎉 Задача ${pos + 1} из ${mainPath.length} готова!`,
+                    '',
+                    progress,
+                  ];
               text = [
-                `## 🎉 Задача ${pos + 1} из ${mainPath.length} готова!`,
-                '',
-                `${done}`,
+                ...header,
                 '',
                 `Следующая — **#${next} ${await issueTitle(next)}**.`,
                 '',
