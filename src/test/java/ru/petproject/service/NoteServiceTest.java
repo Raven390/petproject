@@ -247,4 +247,52 @@ class NoteServiceTest {
             assertArrayEquals(new int[]{1}, newResult);
         }
     }
+
+    @Test
+    void findByTitleEmptyNotes() {
+        NoteService emptyService = new NoteService();
+        assertEquals(0, emptyService.countEmptyNotes());
+        assertNull(emptyService.findLongestNote());
+    }
+
+    @Test
+    void countEmptyNotes() {
+        NoteService noteService = new NoteService();
+        noteService.addNote(new Note("A", ""));
+        noteService.addNote(new Note("B", "  "));
+        noteService.addNote(new Note("C", "abc"));
+        assertEquals(2, noteService.countEmptyNotes());
+    }
+
+    @Test
+    void findLongestNote() {
+        NoteService noteService = new NoteService();
+        noteService.addNote(new Note("A", "a"));
+        noteService.addNote(new Note("B", "abcde"));
+        noteService.addNote(new Note("C", "abc"));
+        assertSame(noteService.findLongestNote(), noteService.getNote(1));
+    }
+
+    @Test
+    void findFirstLongestNote() {
+        NoteService noteService = new NoteService();
+        noteService.addNote(new Note("A", "abc"));
+        noteService.addNote(new Note("B", "xyz"));
+        assertSame(noteService.findLongestNote(), noteService.getNote(0));
+    }
+
+    @Test
+    void findFirstLongestNoteZeroIndex() {
+        NoteService noteService = new NoteService();
+        noteService.addNote(new Note("A", "abcdef"));
+        noteService.addNote(new Note("B", "a"));
+        assertSame(noteService.findLongestNote(), noteService.getNote(0));
+    }
+
+    @Test
+    void findLongestNoteEmpty() {
+        NoteService noteService = new NoteService();
+        noteService.addNote(new Note("A", ""));
+        assertSame(noteService.findLongestNote(), noteService.getNote(0));
+    }
 }
