@@ -70,4 +70,31 @@ public class NoteService {
         System.arraycopy(tempArray, 0, resultArray, 0, foundNotesCount);
         return resultArray;
     }
+
+    public int countEmptyNotes() {
+        int countEmptyNotes = 0;
+        for (int i = 0; i < size; i++) {
+            Note note = notes[i];
+            String noteContent = note.getContent();
+            if (noteContent.isBlank()) {
+                countEmptyNotes++;
+            }
+        }
+        return countEmptyNotes;
+    }
+
+    public Note findLongestNote() {
+        if (size == 0) {
+            return null;
+        }
+        Note longestNote = notes[0];
+        for (int i = 1; i < size; i++) {
+            Note note = notes[i];
+            String noteContent = note.getContent();
+            if (noteContent.length() > longestNote.getContent().length()) {
+                longestNote = note;
+            }
+        }
+        return longestNote;
+    }
 }

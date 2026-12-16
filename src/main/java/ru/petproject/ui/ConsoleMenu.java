@@ -25,6 +25,7 @@ public class ConsoleMenu {
         4. Удалить заметку
         5. Редактировать заметку
         6. Найти заметку
+        7. Статистика
         0. Выход""";
     private static final String INFO_EXIT = "Выход из программы.";
     private static final String INFO_NOTE_CREATED = "Заметка создана, индекс: %d";
@@ -35,7 +36,11 @@ public class ConsoleMenu {
     private static final String INFO_NOTE_LIST_ITEM = "[%d] %s";
     private static final String INFO_NO_NOTES = "Заметок пока нет.";
     private static final String INFO_NOTHING_FOUND = "Ничего не найдено.";
-
+    private static final String INFO_NOTES_ANALYSYS = """
+        Всего заметок: %d
+        Пустых заметок: %d
+        Самая длинная: "%s" (%d символов)
+        """;
     // 3. Сообщения об ошибках
     private static final String ERROR_UNKNOWN_MENU_ITEM = "Нет такого пункта меню.";
     private static final String ERROR_INVALID_NUMBER = "Пожалуйста, введите корректное ЧИСЛО.";
@@ -122,6 +127,16 @@ public class ConsoleMenu {
                         Note note = noteService.getNote(found[i]);
                         System.out.println(INFO_NOTE_LIST_ITEM.formatted(found[i], note.getTitle()));
                     }
+                }
+                case 7 -> {
+                    if (noteService.getSize() <= 0) {
+                        System.out.println(INFO_NO_NOTES);
+                        break;
+                    }
+                    int countEmptyNotes = noteService.countEmptyNotes();
+                    Note longestNote = noteService.findLongestNote();
+                    int longestNoteLength = longestNote.getContent().length();
+                    System.out.println(INFO_NOTES_ANALYSYS.formatted(noteService.getSize(), countEmptyNotes, longestNote.getTitle(), longestNoteLength));
                 }
                 case 0 -> {
                     System.out.println(INFO_EXIT);
